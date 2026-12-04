@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Siluet pendaki berdiri di puncak gunung saat matahari terbenam">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0e"/><stop offset=".45" stop-color="#2a2420"/><stop offset=".72" stop-color="#8a6a45"/><stop offset="1" stop-color="#d9a45f"/></linearGradient>
+<radialGradient id="sun" cx="68%" cy="62%" r="40%"><stop offset="0" stop-color="#ffe3a8" stop-opacity=".95"/><stop offset=".25" stop-color="#e9b268" stop-opacity=".55"/><stop offset="1" stop-color="#e9b268" stop-opacity="0"/></radialGradient>
+<linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a58b62" stop-opacity="0"/><stop offset="1" stop-color="#a58b62" stop-opacity=".35"/></linearGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<rect width="1600" height="900" fill="url(#sun)"/>
+<path d="M0 560 L180 470 L300 520 L470 400 L640 520 L760 470 L940 560 L1100 480 L1260 550 L1420 470 L1600 540 L1600 900 L0 900Z" fill="#4a3b2d" opacity=".55"/>
+<path d="M0 640 L140 560 L260 610 L420 520 L560 620 L720 560 L880 650 L1040 580 L1200 650 L1380 590 L1600 660 L1600 900 L0 900Z" fill="#2a211a" opacity=".85"/>
+<rect y="620" width="1600" height="200" fill="url(#mist)"/>
+<path d="M0 760 L120 700 L240 740 L380 690 L520 760 L700 720 L860 780 L1000 760 L1100 700 L1180 650 L1230 560 L1300 540 L1380 600 L1440 650 L1600 700 L1600 900 L0 900Z" fill="#14100d"/>
+<g fill="#050505">
+<path d="M1150 600 L1230 575 L1330 585 L1400 610 L1440 650 L1180 650Z"/>
+<circle cx="1296" cy="398" r="17"/>
+<path d="M1280 414 Q1296 408 1312 414 L1330 470 L1322 500 L1330 580 L1308 582 L1298 520 L1290 582 L1266 580 L1272 500 L1264 470Z"/>
+<path d="M1262 424 Q1236 436 1240 490 Q1242 520 1268 522 L1278 450Z"/>
+<path d="M1322 440 L1350 470 L1344 478 L1318 456Z"/>
+<path d="M1340 392 L1370 396 L1372 410 L1342 408Z" opacity="0"/>
+</g>
+</svg>

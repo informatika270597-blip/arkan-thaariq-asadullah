@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Produk | EL CAPITAN MIND</title>
+  <meta name="description" content="Detail produk EL CAPITAN MIND.">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="detail">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="El Capitan Mind, ke beranda">
+        <img src="assets/images/logo.png" alt="" width="46" height="46">
+        <span class="brand-text"><strong>EL CAPITAN</strong><small>MIND</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="produk.html" data-nav="produk">Produk</a></li>
+          <li><a href="index.html#about">Tentang</a></li>
+          <li><a href="cart.html" data-nav="cart">Keranjang</a></li>
+          <li><a href="checkout.html" data-nav="checkout">Checkout</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html" aria-label="Lihat keranjang belanja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count is-empty" data-cart-count>0</span></a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container" id="detailContent">
+      <div class="detail">
+        <div class="detail__media"><img id="detailImage" src="assets/images/logo.png" alt="" width="800" height="1000"></div>
+        <div class="detail__info">
+          <ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><a href="produk.html">Produk</a></li><li id="detailBreadcrumb" aria-current="page"></li></ol>
+          <p class="small-caps" id="detailCategory"></p>
+          <h1 class="h2" id="detailName"></h1>
+          <p class="detail__price" id="detailPrice"></p>
+          <p class="detail__desc" id="detailDescription"></p>
+          <ul class="detail__list" id="detailList"></ul>
+          <div class="detail__size" id="sizeBox" hidden>
+            <span class="detail__label" id="sizeLabel">Ukuran</span>
+            <div class="size-options" id="sizeOptions" role="group" aria-labelledby="sizeLabel"></div>
+            <p class="form-error" id="sizeError" role="alert"></p>
+          </div>
+          <div class="detail__buy">
+            <div>
+              <span class="detail__label" id="qtyLabel">Jumlah</span>
+              <div class="qty" role="group" aria-labelledby="qtyLabel">
+                <button type="button" id="qtyMinus" aria-label="Kurangi jumlah">&minus;</button>
+                <input type="number" id="qtyInput" value="1" min="1" max="10" inputmode="numeric" aria-label="Jumlah produk">
+                <button type="button" id="qtyPlus" aria-label="Tambah jumlah">+</button>
+              </div>
+            </div>
+            <button class="btn btn--solid" type="button" id="detailAdd" style="align-self:flex-end">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:0" aria-labelledby="relatedTitle">
+        <div class="section-head"><h2 class="h2" id="relatedTitle">Related Products</h2></div>
+        <div class="grid-products" id="relatedGrid"></div>
+      </section>
+    </div>
+
+    <div class="container" id="detailNotFound" hidden>
+      <div class="empty-state" style="margin-top:calc(var(--header-h) + 64px); margin-bottom:96px">
+        <h1 class="h3">Produk tidak ditemukan</h1>
+        <p>Produk yang kamu cari tidak tersedia atau tautannya salah.</p>
+        <a class="btn btn--solid" href="produk.html">Kembali ke Produk</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo.png" alt="Logo El Capitan Mind" width="84" height="84">
+          <p>Official online store El Capitan Mind. Merchandise dan lifestyle products untuk mereka yang memilih berpikir lebih dalam.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Belanja</h4>
+          <ul>
+            <li><a href="produk.html">Semua Produk</a></li>
+            <li><a href="produk.html?cat=Apparel">Apparel</a></li>
+            <li><a href="produk.html?cat=Stationery">Stationery</a></li>
+            <li><a href="produk.html?cat=Wall%20Art">Wall Art</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Pesanan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="index.html#about">Tentang Kami</a></li>
+            <li><a href="index.html#philosophy">Filosofi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="https://wa.me/6282335814469" target="_blank" rel="noopener">WhatsApp 0823-3581-4469</a></li>
+            <li><a href="https://www.instagram.com/elcapitanmind?utm_source=ig_web_button_share_sheet&amp;lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram @elcapitanmind</a></li>
+            <li><a href="mailto:elcapitanmind@gmail.com">elcapitanmind@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 El Capitan Mind. Website simulasi e-commerce untuk tugas PAS Informatika.</p>
+        <p>Think Deeper. Live Better.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6282335814469?text=Halo%20El%20Capitan%20Mind%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener" aria-label="Chat via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.4-.6-.5-1-1.2-1.2-1.4-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1.1 1 .5 1.9 1.1 2.7 1.1 1.5 2.5 2.7 4.2 3.4 1.5.6 2.1.6 2.8.5.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | EL CAPITAN MIND</title>
+  <meta name="description" content="Checkout pesanan EL CAPITAN MIND.">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="El Capitan Mind, ke beranda">
+        <img src="assets/images/logo.png" alt="" width="46" height="46">
+        <span class="brand-text"><strong>EL CAPITAN</strong><small>MIND</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="produk.html" data-nav="produk">Produk</a></li>
+          <li><a href="index.html#about">Tentang</a></li>
+          <li><a href="cart.html" data-nav="cart">Keranjang</a></li>
+          <li><a href="checkout.html" data-nav="checkout">Checkout</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html" aria-label="Lihat keranjang belanja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count is-empty" data-cart-count>0</span></a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <ol class="breadcrumb"><li><a href="index.html">Home</a></li><li><a href="cart.html">Keranjang</a></li><li aria-current="page">Checkout</li></ol>
+        <h1 class="h2">Checkout</h1>
+        <p>Isi data pengiriman dan pilih metode pembayaran. Ini hanya simulasi, tidak ada pembayaran sungguhan.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="checkout-layout" id="checkoutLayout">
+        <form id="checkoutForm" novalidate>
+          <div class="form-block">
+            <h2>Data Pelanggan</h2>
+            <div class="field">
+              <label for="name">Nama lengkap</label>
+              <input type="text" id="name" name="name" autocomplete="name" placeholder="Contoh: Budi Santoso" aria-describedby="error-name">
+              <p class="form-error" id="error-name" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Nomor telepon</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Contoh: 081234567890" aria-describedby="error-phone">
+              <p class="form-error" id="error-phone" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="address">Alamat lengkap</label>
+              <textarea id="address" name="address" autocomplete="street-address" placeholder="Nama jalan, nomor rumah, kecamatan, kota" aria-describedby="error-address"></textarea>
+              <p class="form-error" id="error-address" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <h2>Metode Pembayaran</h2>
+            <fieldset class="field">
+              <legend class="visually-hidden">Pilih metode pembayaran</legend>
+              <div class="pay-options">
+                <label class="pay-option"><input type="radio" name="payment" value="Transfer Bank"><span>Transfer Bank <small>BCA, BRI, Mandiri, dll</small></span></label>
+                <label class="pay-option"><input type="radio" name="payment" value="E-Wallet"><span>E-Wallet <small>DANA, ShopeePay, GoPay, dll</small></span></label>
+                <label class="pay-option"><input type="radio" name="payment" value="Bayar di Tempat (COD)"><span>Bayar di Tempat <small>COD</small></span></label>
+              </div>
+              <p class="form-error" id="error-payment" role="alert"></p>
+            </fieldset>
+            <fieldset class="field provider-box" id="providerBox" hidden>
+              <legend id="providerLegend">Pilih bank tujuan transfer</legend>
+              <div class="pay-options provider-grid" id="providerOptions"></div>
+              <p class="form-error" id="error-provider" role="alert"></p>
+            </fieldset>
+          </div>
+
+          <button class="btn btn--gold btn--block" type="submit">Place Order</button>
+        </form>
+
+        <aside class="summary" aria-labelledby="coTitle">
+          <h2 id="coTitle">Pesananmu</h2>
+          <ul class="order-list" id="checkoutItems"></ul>
+          <dl>
+            <div class="row"><dt>Subtotal</dt><dd id="coSubtotal">Rp0</dd></div>
+            <div class="row"><dt>Ongkos kirim</dt><dd id="coShipping">Rp0</dd></div>
+            <div class="row row--total"><dt>Total</dt><dd id="coTotal">Rp0</dd></div>
+          </dl>
+          <a class="btn btn--ghost btn--block" href="cart.html" style="margin-top:20px">Ubah Keranjang</a>
+        </aside>
+      </div>
+
+      <div class="empty-state" id="checkoutEmpty" style="margin-block:48px 96px" hidden>
+        <h2 class="h3">Belum ada produk untuk di-checkout</h2>
+        <p>Tambahkan produk ke keranjang terlebih dahulu.</p>
+        <a class="btn btn--solid" href="produk.html">Lihat Produk</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo.png" alt="Logo El Capitan Mind" width="84" height="84">
+          <p>Official online store El Capitan Mind. Merchandise dan lifestyle products untuk mereka yang memilih berpikir lebih dalam.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Belanja</h4>
+          <ul>
+            <li><a href="produk.html">Semua Produk</a></li>
+            <li><a href="produk.html?cat=Apparel">Apparel</a></li>
+            <li><a href="produk.html?cat=Stationery">Stationery</a></li>
+            <li><a href="produk.html?cat=Wall%20Art">Wall Art</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Pesanan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="index.html#about">Tentang Kami</a></li>
+            <li><a href="index.html#philosophy">Filosofi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="https://wa.me/6282335814469" target="_blank" rel="noopener">WhatsApp 0823-3581-4469</a></li>
+            <li><a href="https://www.instagram.com/elcapitanmind?utm_source=ig_web_button_share_sheet&amp;lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram @elcapitanmind</a></li>
+            <li><a href="mailto:elcapitanmind@gmail.com">elcapitanmind@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 El Capitan Mind. Website simulasi e-commerce untuk tugas PAS Informatika.</p>
+        <p>Think Deeper. Live Better.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6282335814469?text=Halo%20El%20Capitan%20Mind%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener" aria-label="Chat via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.4-.6-.5-1-1.2-1.2-1.4-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1.1 1 .5 1.9 1.1 2.7 1.1 1.5 2.5 2.7 4.2 3.4 1.5.6 2.1.6 2.8.5.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>

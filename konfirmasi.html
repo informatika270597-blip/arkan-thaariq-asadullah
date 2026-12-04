@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konfirmasi Pesanan | EL CAPITAN MIND</title>
+  <meta name="description" content="Konfirmasi pesanan EL CAPITAN MIND.">
+  <meta name="theme-color" content="#101010">
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="konfirmasi">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="El Capitan Mind, ke beranda">
+        <img src="assets/images/logo.png" alt="" width="46" height="46">
+        <span class="brand-text"><strong>EL CAPITAN</strong><small>MIND</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="produk.html" data-nav="produk">Produk</a></li>
+          <li><a href="index.html#about">Tentang</a></li>
+          <li><a href="cart.html" data-nav="cart">Keranjang</a></li>
+          <li><a href="checkout.html" data-nav="checkout">Checkout</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-link" href="cart.html" aria-label="Lihat keranjang belanja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count is-empty" data-cart-count>0</span></a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="confirm" id="confirmContent" hidden>
+        <div class="confirm__badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h1>Pesanan Diterima</h1>
+        <p class="lead">Terima kasih, <strong id="thanksName"></strong>. Pesananmu sudah kami catat.</p>
+
+        <dl class="confirm__order">
+          <div><dt>Nomor pesanan</dt><dd id="orderNumber"></dd></div>
+          <div><dt>Tanggal</dt><dd id="orderDate"></dd></div>
+          <div><dt>Total pembayaran</dt><dd id="orderTotal"></dd></div>
+        </dl>
+
+        <div class="confirm__grid">
+          <section aria-labelledby="itemsTitle">
+            <h2 id="itemsTitle">Ringkasan Pesanan</h2>
+            <ul class="order-list" id="orderItems"></ul>
+            <div class="summary-lines">
+              <div class="row"><span>Subtotal</span><span id="orderSubtotal"></span></div>
+              <div class="row"><span>Ongkos kirim</span><span id="orderShipping"></span></div>
+            </div>
+          </section>
+          <section aria-labelledby="shipTitle">
+            <h2 id="shipTitle">Pengiriman dan Pembayaran</h2>
+            <p><strong id="orderName"></strong></p>
+            <p id="orderPhone"></p>
+            <p id="orderAddress"></p>
+            <p style="margin-top:20px">Metode pembayaran: <strong id="orderPayment"></strong></p>
+          </section>
+        </div>
+
+        <div class="confirm__thanks">
+          <h2 class="h3">Think Deeper. Live Better.</h2>
+          <p>Terima kasih sudah memilih El Capitan Mind. Semoga produk ini menjadi pengingat kecil untuk terus konsisten setiap hari. Pesanan ini hanya simulasi.</p>
+          <a class="btn btn--gold" id="waConfirm" href="https://wa.me/6282335814469" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+          <a class="btn btn--solid" href="produk.html">Belanja Lagi</a>
+          <a class="btn btn--ghost" href="index.html">Kembali ke Home</a>
+        </div>
+      </div>
+
+      <div class="empty-state" id="confirmEmpty" style="margin-block:calc(var(--header-h) + 64px) 96px" hidden>
+        <h1 class="h3">Belum ada pesanan</h1>
+        <p>Selesaikan checkout untuk melihat konfirmasi pesananmu di sini.</p>
+        <a class="btn btn--solid" href="produk.html">Lihat Produk</a>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo.png" alt="Logo El Capitan Mind" width="84" height="84">
+          <p>Official online store El Capitan Mind. Merchandise dan lifestyle products untuk mereka yang memilih berpikir lebih dalam.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Belanja</h4>
+          <ul>
+            <li><a href="produk.html">Semua Produk</a></li>
+            <li><a href="produk.html?cat=Apparel">Apparel</a></li>
+            <li><a href="produk.html?cat=Stationery">Stationery</a></li>
+            <li><a href="produk.html?cat=Wall%20Art">Wall Art</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Pesanan</h4>
+          <ul>
+            <li><a href="cart.html">Keranjang</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="index.html#about">Tentang Kami</a></li>
+            <li><a href="index.html#philosophy">Filosofi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="https://wa.me/6282335814469" target="_blank" rel="noopener">WhatsApp 0823-3581-4469</a></li>
+            <li><a href="https://www.instagram.com/elcapitanmind?utm_source=ig_web_button_share_sheet&amp;lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram @elcapitanmind</a></li>
+            <li><a href="mailto:elcapitanmind@gmail.com">elcapitanmind@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 El Capitan Mind. Website simulasi e-commerce untuk tugas PAS Informatika.</p>
+        <p>Think Deeper. Live Better.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/6282335814469?text=Halo%20El%20Capitan%20Mind%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener" aria-label="Chat via WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.4-.6-.5-1-1.2-1.2-1.4-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.6.6-.9 1.3-.9 2.1.1 1 .5 1.9 1.1 2.7 1.1 1.5 2.5 2.7 4.2 3.4 1.5.6 2.1.6 2.8.5.7-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
